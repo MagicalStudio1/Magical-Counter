@@ -4,6 +4,7 @@
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <chrono>
+#include <cmath>
 
 using namespace geode::prelude;
 
@@ -128,7 +129,7 @@ class $modify(CounterPlayLayer, PlayLayer) {
 
     void onOpenMagicalCounter(CCObject*) {
         if (auto popup = magical::CounterPopup::create()) {
-            popup->show();
+            static_cast<FLAlertLayer*>(popup)->show();
         }
     }
 };

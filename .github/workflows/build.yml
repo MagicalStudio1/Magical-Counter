@@ -1,1 +1,39 @@
-.
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            args: -p win
+          - name: Android64
+            os: ubuntu-latest
+            args: -p android64
+          - name: Android32
+            os: ubuntu-latest
+            args: -p android32
+          - name: MacOS
+            os: macos-latest
+            args: -p mac
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Geode SDK v6.1.0
+        uses: geode-sdk/build-geode-mod@v2
+        with:
+          geode: v6.1.0
+          args: ${{ matrix.args }}

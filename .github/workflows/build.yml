@@ -37,5 +37,11 @@ jobs:
         with:
           target: ${{ matrix.target }}
           sdk: given
-          upload: true
+
+      - name: Upload .geode artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MagicalCounter-${{ matrix.name }}
+          path: build/*.geode
           

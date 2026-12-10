@@ -1,0 +1,54 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "*",
+		"mac": "*",
+		"android": "*",
+		"ios": "*"
+	},
+	"version": "v1.0.0",
+	"id": "magicalstudio1.magical-counter",
+	"name": "Magical Counter",
+	"developer": "MagicalStudio1",
+	"description": "Record/import macros, analyze click frame timings, watch playback with live frame counter, edit clicks, measure CBF/subframes, and view frame bucket statistics.",
+	"settings": {
+		"fps": {
+			"name": "Recording TPS",
+			"description": "Physics ticks per second when recording (10 - 100000).",
+			"type": "int",
+			"default": 240,
+			"min": 10,
+			"max": 100000
+		},
+		"legacy-count-fps": {
+			"name": "Legacy Count FPS",
+			"description": "Count using virtual ticks or real TPS (requires TPS bypass) when recording at 60/120 TPS.",
+			"type": "bool",
+			"default": false
+		},
+		"gd21-physics": {
+			"name": "GD 2.1 Physics",
+			"description": "Playback macros from GD 2.1 bots (zBot, ReplayBot, TASBot) with compatible physics behavior.",
+			"type": "bool",
+			"default": false
+		},
+		"markers": {
+			"name": "Click Markers",
+			"description": "Show circular markers at recorded/analyzed click positions.",
+			"type": "bool",
+			"default": true
+		},
+		"counters": {
+			"name": "Frame Counters",
+			"description": "Show live frame counter on screen during watch/analysis.",
+			"type": "bool",
+			"default": true
+		},
+		"hide-other-labels": {
+			"name": "Hide Other Labels",
+			"description": "Hide other mod labels (FPS, attempt, percent) while the counter display is active.",
+			"type": "bool",
+			"default": false
+		}
+	}
+}

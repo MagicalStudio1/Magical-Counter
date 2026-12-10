@@ -1,0 +1,21 @@
+# Build & Geode CLI artifacts
+build/
+.geode/
+*.geode
+*.so
+*.dll
+*.dylib
+*.lib
+*.a
+*.obj
+*.pdb
+
+# CMake / IDE
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+.vs/
+.vscode/
+.idea/
+*.user
